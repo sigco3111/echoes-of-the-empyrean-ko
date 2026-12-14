@@ -11,12 +11,12 @@ const y=(p:Point)=>618+p.z*2.38
 const xy=(p:Point)=>x(p).toFixed(1)+','+y(p).toFixed(1)
 const roman=['I','II','III','IV','V','VI']
 const scenery=[
-  '夜が明けるたび、白い回廊に小さな花が咲く。壊れた石橋の先には、空へと続く古い参道がある。',
-  'かつて星騎士が翼を授かった場所。白環の衛士と翼冠の使徒は、今も主の帰りを待っている。',
-  'いつまでも春のままの島。聖樹から舞い落ちた三枚の花片が、あの日の記憶を宿している。',
-  '滝から生まれた風が、十の輪をつなぎながら空へ昇る。風を一巡りして水の庭へ帰ろう。',
-  '夜空から星がこぼれ落ちたという古い天文台。三つの星印の上で光が満ちるのを待つ。',
-  '時を告げなくなった天空の鐘。三つの響石がそろうと、雲海に帰り道を照らす光の輪が浮かぶ。'
+  '밤이 밝을 때마다 하얀 회랑에 작은 꽃이 핀다. 부서진 석교 너머에는 하늘로 이어지는 오래된 참배길이 있다.',
+  '옛적 성기사가 날개를 받았던 곳. 백환의 수호자와 익관의 사도는 지금도 주인의 귀환을 기다리고 있다.',
+  '언제까지나 봄인 섬. 성수에서 흩날린 세 장의 꽃잎이 그날의 기억을 품고 있다.',
+  '폭포에서 태어난 바람이 열 개의 고리를 잇으며 하늘로 오른다. 바람을 한 바퀴 돌아 물의 정원으로 돌아가자.',
+  '밤하늘에서 별이 쏟아졌다는 오래된 천문대. 세 개의 별인 위에서 빛이 차오르기를 기다린다.',
+  '시간을 알리지 않게 된 천공의 종. 세 개의 향석이 모이면 운해에 돌아가는 길을 비추는 빛의 고리가 떠오른다.'
 ]
 // Individual engraved silhouettes. The inhabited ledges, hoops, chest
 // locations and player bearing share one projection in metres.
@@ -45,12 +45,12 @@ const ids=['dawn','gate','bloom','falls','spire','bell']
 function detail(g:Game,i:number){
  const j=g.journey
  return [
-  '六つの島をめぐる旅の始まり',
-  j.wings?'飛行を習得':'翼を取り戻す',
-  has(j.stones,2)?'花の響石を獲得':'聖樹の花片　'+count(j.petals)+' / 3',
-  has(j.stones,3)?'水の響石を獲得':'風の輪　'+j.rings+' / '+HOOPS.length,
-  has(j.stones,4)?'星の響石を獲得':'星印　'+j.stars+' / 3',
-  g.cleared?'天空の鐘が目覚めた':g.stones===3?'光の輪　'+j.road+' / '+ROAD.length:'封印を解く響石　'+g.stones+' / 3'
+  '여섯 섬을 도는 여행의 시작',
+  j.wings?'비행 습득':'날개를 되찾다',
+  has(j.stones,2)?'꽃의 향석 획득':'성수의 꽃잎 '+count(j.petals)+' / 3',
+  has(j.stones,3)?'물의 향석 획득':'바람의 고리 '+j.rings+' / '+HOOPS.length,
+  has(j.stones,4)?'별의 향석 획득':'별인　'+j.stars+' / 3',
+  g.cleared?'천공의 종이 깨어났다':g.stones===3?'빛의 고리 '+j.road+' / '+ROAD.length:'봉인을 푸는 향석 '+g.stones+' / 3'
  ][i]
 }
 
@@ -96,27 +96,27 @@ export function chart(g:Game,selected:number,yaw:number,pin:number){
  const d=Math.round(Math.hypot(g.player.pos.x-site.x,g.player.pos.z-site.z))
  const read=has(j.chests,i)
  const stone=has(j.stones,i)
- const note=read?LETTERS[i]:'まだ開かれていない宝箱がある。'
+ const note=read?LETTERS[i]:'아직 열리지 않은 보물상자가 있다.'
  const locked=i>=2&&!g.wings
- const jump=act('isle:'+(i+5)%6,'前の島',icon('left'))+act('isle:'+(i+1)%6,'次の島',icon('right'))
- return `<section class="shade atlas" role="dialog" aria-modal="true" aria-label="星図と記憶">
-  <div class="chapter">${icon('sigil')}${top('Celestial Atlas','星図と記憶')}</div>
-  ${circle('back','戻る','close')}
+ const jump=act('isle:'+(i+5)%6,'이전 섬',icon('left'))+act('isle:'+(i+1)%6,'다음 섬',icon('right'))
+ return `<section class="shade atlas" role="dialog" aria-modal="true" aria-label="별지도와 기억">
+  <div class="chapter">${icon('sigil')}${top('Celestial Atlas','별지도와 기억')}</div>
+  ${circle('back','돌아가기','close')}
   <div class="mapDial">${heavens(g,i,yaw,pin)}</div>
   <aside class="mapLog">
    <header>${top('Isle '+roman[i]+'　/　'+ids[i],site.name)}<nav>${jump}</nav></header>
-   <p class="elevation">標高 ${site.y} m　・　ここから ${d} m</p>
+   <p class="elevation">해발 ${site.y}m · 여기서 ${d}m</p>
    ${rule('star')}
    <p class="mapIntro">${scenery[i]}</p>
    <h3>${icon('jewel')}${detail(g,i)}</h3>
    ${stone?`<p class="recollection">${MEMORY[i]}</p>`:''}
-   <h3>${icon('bag')}${read?ITEMS[TREASURES[i].item].name+'　・　手紙':'宝箱と手紙'}</h3>
+   <h3>${icon('bag')}${read?ITEMS[TREASURES[i].item].name+' · 편지':'보물상자와 편지'}</h3>
    <p class="recollection">${note}</p>
-   <footer>${locked?'<p class="sealText">参道で翼を取り戻すと、島の方角を記せます。</p>':action('bearing',pin===i?'目印を外す':'この島に目印を置く')}
-    <p class="legend">${icon('star')}響石　${g.stones} / 3　　${icon('bag')}手紙　${count(j.chests)} / 6</p>
+   <footer>${locked?'<p class="sealText">참배길에서 날개를 되찾으면 섬의 방향을 표시할 수 있습니다.</p>':action('bearing',pin===i?'표시 지우기':'이 섬에 표시 두기')}
+    <p class="legend">${icon('star')}향석 ${g.stones} / 3　　${icon('bag')}편지 ${count(j.chests)} / 6</p>
    </footer>
   </aside>
-  <div class="mapLegend"><i></i>現在地と視点　<b></b>宝箱</div>
-  <div class="mapKeys">${key('isle:'+(i+5)%6,'前の島','←')}${key('isle:'+(i+1)%6,'次の島','→')}${key('back','戻る','Esc')}</div>
+  <div class="mapLegend"><i></i>현재 위치와 시점 <b></b>보물상자</div>
+  <div class="mapKeys">${key('isle:'+(i+5)%6,'이전 섬','←')}${key('isle:'+(i+1)%6,'다음 섬','→')}${key('back','돌아가기','Esc')}</div>
  </section>`
 }

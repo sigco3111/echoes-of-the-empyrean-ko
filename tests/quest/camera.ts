@@ -18,7 +18,7 @@ for(const route of [[4,2,3],[3,4,2],[3,2,4],[2,4,3]]){
      previous=s.held
      if(s.dx||s.dy)d.drag(s.dx,s.dy,'field',1)
      const p=g.player
-     const locked=g.lock&&g.objective.marker!=='星印'?g.lock:null
+     const locked=g.lock&&g.objective.marker!=='별인'?g.lock:null
      const heading=locked?Math.atan2(locked.pos.x-p.pos.x,locked.pos.z-p.pos.z):d.yaw
      g.tick(dt,{yaw:heading,pitch:d.pitch,pressed,held:s.held})
      for(const e of g.events){d.event(e.type,e.variant);if(e.type==='ring')rings++;if(e.type==='respawn'){slips++;d.reset(g.player.pos,g.player.yaw)}}

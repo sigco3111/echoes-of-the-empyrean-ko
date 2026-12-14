@@ -47,7 +47,7 @@ export function downloadRecord(entry:RecordFile,potions?:number){
   const contents=packRecord(entry,potions)
   const url=URL.createObjectURL(new Blob([contents],{type:'application/json'}))
   const link=document.createElement('a')
-  link.download='天穹の残響_旅の記録_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.json'
+  link.download='천궁의 잔향_여행 기록_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.json'
   link.href=url
   link.click()
   window.setTimeout(()=>URL.revokeObjectURL(url),30000)

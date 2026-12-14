@@ -4,91 +4,91 @@ import type { EnemyKind, Item, Skill, SkillInfo } from './types'
 
 export const SKILLS: Record<Skill,SkillInfo> = {
   q: {
-    name: '星渡り', cost: 12, cooldown: 5,
-    description: '一瞬で間合いを詰め、着地と同時に周囲を斬る。移動中は無敵。'
+    name: '별건너기', cost: 12, cooldown: 5,
+    description: '순식간에 간격을 좁혀 착지와 동시에 주위를 벤다. 이동 중 무적.'
   },
   e: {
-    name: '月の雫', cost: 24, cooldown: 16,
-    description: '月光を広げて周囲の敵を退け、最大HPの28％を回復する。'
+    name: '달의 물방울', cost: 24, cooldown: 16,
+    description: '달빛을 펼쳐 주위의 적을 물리치고 최대 HP의 28%를 회복한다.'
   },
   r: {
-    name: '天星雨', cost: 36, cooldown: 22,
-    description: '標的の頭上に星を降らせ、広い範囲に大ダメージを与える。'
+    name: '천성우', cost: 36, cooldown: 22,
+    description: '표적의 머리 위에 별을 내려 넓은 범위에 큰 대미지를 준다.'
   }
 }
 
 export const ITEMS: Record<string,Item> = {
   wake: {
-    id:'wake', slot:'blade', name:'暁の細剣',
-    description:'星を宿す騎士に代々受け継がれてきた銀の剣。', attack:10, defense:0, hp:0
+    id:'wake', slot:'blade', name:'새벽의 세검',
+    description:'별을 품은 기사에게 대대로 전해져 온 은검.', attack:10, defense:0, hp:0
   },
   oath: {
-    id:'oath', slot:'charm', name:'誓いの紋章',
-    description:'失われた鐘の音を覚えている、小さな星形の紋章。', attack:0, defense:0, hp:12
+    id:'oath', slot:'charm', name:'맹세의 문장',
+    description:'잃어버린 종소리를 기억하는 작은 별 모양 문장.', attack:0, defense:0, hp:12
   },
   pearl: {
-    id:'pearl', slot:'charm', name:'雲の真珠',
-    description:'雲海の波間で千年を過ごした真珠。', attack:0, defense:4, hp:30
+    id:'pearl', slot:'charm', name:'구름의 진주',
+    description:'운해의 물결 사이에서 천 년을 보낸 진주.', attack:0, defense:4, hp:30
   },
   dawn: {
-    id:'dawn', slot:'blade', name:'白環の煌刃',
-    description:'参道を守る騎士が差し出した、黄金の光を帯びる剣。', attack:17, defense:0, hp:0
+    id:'dawn', slot:'blade', name:'백환의 빛나는 칼날',
+    description:'참배길을 지키는 기사가 내민 황금빛을 띤 검.', attack:17, defense:0, hp:0
   },
   plume: {
-    id:'plume', slot:'charm', name:'風切りの羽根',
-    description:'宙を翔けた鳥の羽根。飛行時のスタミナ消費を半減する。', attack:4, defense:0, hp:10
+    id:'plume', slot:'charm', name:'바람가르기 깃털',
+    description:'하늘을 날았던 새의 깃털. 비행 시 스태미나 소모가 절반으로 줄어든다.', attack:4, defense:0, hp:10
   },
   petal: {
-    id:'petal', slot:'charm', name:'不朽の花環',
-    description:'聖樹の花びらを編んだ花環。月の雫の回復量が1.5倍になる。', attack:2, defense:7, hp:42
+    id:'petal', slot:'charm', name:'불후의 화환',
+    description:'성수 꽃잎을 엮은 화환. 달의 물방울 회복량이 1.5배가 된다.', attack:2, defense:7, hp:42
   },
   heart: {
-    id:'heart', slot:'blade', name:'樹心の剣',
-    description:'聖樹の芯を封じた守りの剣。', attack:20, defense:6, hp:25
+    id:'heart', slot:'blade', name:'수심의 검',
+    description:'성수의 심을 봉한 수호의 검.', attack:20, defense:6, hp:25
   },
   tide: {
-    id:'tide', slot:'charm', name:'潮騒の耳飾り',
-    description:'澄んだ水音が魔力を満たす。通常攻撃のMP回復量が倍になる。', attack:6, defense:4, hp:22
+    id:'tide', slot:'charm', name:'파도 소리 귀걸이',
+    description:'맑은 물소리가 마력을 채운다. 일반 공격의 MP 회복량이 2배가 된다.', attack:6, defense:4, hp:22
   },
   mirror: {
-    id:'mirror', slot:'blade', name:'水鏡の薄刃',
-    description:'水面のように揺れる刃。受け流した一撃をより強く返す。', attack:22, defense:3, hp:10
+    id:'mirror', slot:'blade', name:'수경의 얇은 칼날',
+    description:'수면처럼 흔들리는 칼날. 흘려보낸 일격을 더 강하게 되돌린다.', attack:22, defense:3, hp:10
   },
   polaris: {
-    id:'polaris', slot:'blade', name:'星辰の聖剣',
-    description:'星々の軌道を刻んだ剣。星渡りの威力が20％上がる。', attack:27, defense:2, hp:0
+    id:'polaris', slot:'blade', name:'성신의 성검',
+    description:'별들의 궤도를 새긴 검. 별건너기 위력이 20% 상승한다.', attack:27, defense:2, hp:0
   },
   sundial: {
-    id:'sundial', slot:'charm', name:'星読みの日時計',
-    description:'星を読む者が遺した日時計。スキルの再使用時間を15％短縮する。', attack:8, defense:0, hp:0
+    id:'sundial', slot:'charm', name:'별을 읽는 자의 해시계',
+    description:'별을 읽는 자가 남긴 해시계. 스킬 재사용 시간이 15% 단축된다.', attack:8, defense:0, hp:0
   },
   veil: {
-    id:'veil', slot:'charm', name:'静寂のヴェール',
-    description:'鐘守が残した絹のヴェール。傷ついた者をやさしく包む。', attack:0, defense:12, hp:64
+    id:'veil', slot:'charm', name:'정적의 베일',
+    description:'종지기가 남긴 비단 베일. 상처 입은 자를 부드럽게 감싼다.', attack:0, defense:12, hp:64
   },
   bell: {
-    id:'bell', slot:'blade', name:'天穹の残響',
-    description:'目覚めた鐘の音が宿る剣。耳を澄ますと、誰かの帰りを告げる声がする。', attack:32, defense:6, hp:32
+    id:'bell', slot:'blade', name:'천궁의 잔향',
+    description:'깨어난 종소리가 깃든 검. 귀를 기울이면 누군가의 귀환을 알리는 목소리가 들린다.', attack:32, defense:6, hp:32
   }
 }
 
 export const POTION_CD = 8
 export const XP_TABLE = [100, 150, 200, 270, 345, 410, 485, 560, 640]
-export const STAR_NAMES = ['', '', '花の響石', '水の響石', '星の響石']
+export const STAR_NAMES = ['', '', '꽃의 향석', '물의 향석', '별의 향석']
 export const STAR_ITEMS = ['', '', 'petal', 'tide', 'polaris']
 export const MEMORY = [
   '', '',
-  '「春が来るたび、この樹の下であの子の帰りを待った。」',
-  '「あの子が雲の海に消えた日、鐘は三度鳴った。」',
-  '「帰り道を見失ったら、あの子は何を頼りにするのだろう。」'
+  '"봄이 올 때마다 이 나무 아래에서 그 아이의 귀환을 기다렸다."',
+  '"그 아이가 구름 바다로 사라진 날, 종은 세 번 울렸다."',
+  '"돌아가는 길을 잃으면 그 아이는 무엇을 의지할까."'
 ]
 export const LETTERS = [
-  '古びた手紙には、私の名が幼い字で綴られていた。',
-  '「風をつかまえるには、まず両手を開くのよ。」',
-  '「花が散っても、いつか同じ枝に春が来る。」',
-  '「雨の日に耳を澄ますと、海の向こうの声が聴こえる。」',
-  '「迷った夜は、いちばん小さな星を探して。」',
-  '「おまえが帰る日、真っ先に気づくのは私でありたい。」'
+  '낡은 편지에는 내 이름이 어린 글씨로 적혀 있었다.',
+  '"바람을 잡으려면 먼저 두 손을 펴는 거야."',
+  '"꽃이 져도 언젠가 같은 가지에 봄이 온다."',
+  '"비 오는 날에 귀를 기울이면 바다 건너의 목소리가 들려."',
+  '"길을 잃은 밤에는 가장 작은 별을 찾아봐."',
+  '"네가 돌아오는 날, 가장 먼저 알아채는 사람이 나였으면 해."'
 ]
 
 export const sitePoint = (i:number, dx=0, dz=0, elevation=0) => {
@@ -171,8 +171,8 @@ export const BATTLES: Spawn[][][] = [
 ]
 export const SPAWNS = BATTLES.flat(2)
 export const GUARDIANS = {
-  warden: {name:'白環の衛士', radius:.64, height:1.4, hp:675, xp:48, speed:2.5},
-  watcher:{name:'遠見の霊鳥', radius:.55, height:1.2, hp:490, xp:42, speed:3.15},
-  herald: {name:'翼冠の使徒', radius:.83, height:1.85, hp:1190, xp:73, speed:2.96},
-  boss:   {name:'忘却の鐘守 アストレア', radius:2.05, height:5.4, hp:13500, xp:430, speed:3.65}
+  warden: {name:'백환의 수호자', radius:.64, height:1.4, hp:675, xp:48, speed:2.5},
+  watcher:{name:'멀리 보는 영조', radius:.55, height:1.2, hp:490, xp:42, speed:3.15},
+  herald: {name:'익관의 사도', radius:.83, height:1.85, hp:1190, xp:73, speed:2.96},
+  boss:   {name:'망각의 종지기 아스트레아', radius:2.05, height:5.4, hp:13500, xp:430, speed:3.65}
 } as const

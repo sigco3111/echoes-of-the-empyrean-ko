@@ -16,8 +16,8 @@ type Row={
   meanFps:number; medianMs:number; p95Ms:number; sampleMs:number
   durationsMs:number[]; submitMs:number[]; drawCalls:number[]; triangles:number[]
 }
-const names={field:'曙の露台',portrait:'星装の間',air:'風の輪',boss:'最後の鐘守'}
-const grades={high:'高',medium:'中',low:'低'}
+const names={field:'여명의 노대',portrait:'별옷의 방',air:'바람의 고리',boss:'마지막 종지기'}
+const grades={high:'높음',medium:'중간',low:'낮음'}
 const find=<T extends HTMLElement=HTMLElement>(name:string)=>document.querySelector<T>(name)!
 const value=(key:string)=>find<HTMLSelectElement>(key).value
 const canvas=find<HTMLCanvasElement>('canvas')
@@ -32,24 +32,24 @@ let model:Renderer|undefined
 let halted=false,running=false
 function stop(){
   halted=true
-  status.textContent='計測を中止しています'
+  status.textContent='측정을 중단하고 있습니다'
 }
 find('#stop').onclick=stop
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&running)stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()})
 function guard(){
-  if(halted)throw new Error('計測を中止しました。完了した場面の記録は一覧に残ります。')
-  if(model?.gl.getContext().isContextLost())throw new Error('描画が中断されました。解像度を下げてページを開き直してください。')
+  if(halted)throw new Error('측정을 중단했습니다. 완료된 장면의 기록은 목록에 남습니다.')
+  if(model?.gl.getContext().isContextLost())throw new Error('렌더링이 중단되었습니다. 해상도를 낮추고 페이지를 다시 열어 주세요.')
 }
 async function fence(gl:WebGL2RenderingContext){
   const id=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
-  if(!id)throw new Error('描画の完了を確認できませんでした。')
+  if(!id)throw new Error('렌더링 완료를 확인하지 못했습니다.')
   gl.flush()
   try{
     for(;;){
       guard()
       const state=gl.clientWaitSync(id,0,0)
-      if(state===gl.WAIT_FAILED)throw new Error('描画の完了待ちに失敗しました。')
+      if(state===gl.WAIT_FAILED)throw new Error('렌더링 완료 대기에 실패했습니다.')
       if(state!==gl.TIMEOUT_EXPIRED)return
       await pause()
     }
@@ -59,8 +59,8 @@ async function measure(renderer:Renderer,scene:Scene,quality:Quality,target:numb
   const game=new Session(),view=renderer.director,gl=renderer.gl.getContext() as WebGL2RenderingContext
   game.restart()
   const prefs={quality,dynamic:false,shake:true}
-  const label=names[scene]+'　画質 '+grades[quality]+'　'
-  status.textContent=label+'準備中'
+  const label=names[scene]+'　화질 '+grades[quality]+'　'
+  status.textContent=label+'준비 중'
   renderer.configure(prefs)
   renderer.resetEffect()
   view.reset(game.player.pos,game.player.yaw,true)
@@ -79,7 +79,7 @@ async function measure(renderer:Renderer,scene:Scene,quality:Quality,target:numb
       if(i%1600===1599){guard();await pause()}
     }
     if(scene==='boss'&&!game.boss||scene==='air'&&!game.player.flying){
-      throw new Error('指定した場面まで進めませんでした。ほかの場面を選択してください。')
+      throw new Error('지정한 장면까지 진행하지 못했습니다. 다른 장면을 선택해 주세요.')
     }
   }else{
     for(let i=0;i<236-warm;i++){
@@ -99,9 +99,9 @@ async function measure(renderer:Renderer,scene:Scene,quality:Quality,target:numb
   }
   await fence(gl)
   guard()
-  if(gl.getError()!==gl.NO_ERROR)throw new Error('WebGL の初期化を完了できませんでした。')
+  if(gl.getError()!==gl.NO_ERROR)throw new Error('WebGL 초기화를 완료하지 못했습니다.')
   const durationsMs:number[]=[],submitMs:number[]=[],drawCalls:number[]=[],triangles:number[]=[]
-  status.textContent=label+'計測中'
+  status.textContent=label+'측정 중'
   await pause()
   const start=performance.now()
   let last=start
@@ -122,10 +122,10 @@ async function measure(renderer:Renderer,scene:Scene,quality:Quality,target:numb
     durationsMs.push(finish-last)
     last=finish
     if(end)break
-    if(i%15===14)status.textContent=label+'計測中　'+(i+1)+' / '+target
+    if(i%15===14)status.textContent=label+'측정 중 '+(i+1)+' / '+target
   }
   guard()
-  if(gl.getError()!==gl.NO_ERROR)throw new Error('描画中にエラーが発生したため、記録しませんでした。')
+  if(gl.getError()!==gl.NO_ERROR)throw new Error('렌더링 중 오류가 발생해 기록하지 않았습니다.')
   const sampleMs=last-start,count=durationsMs.length
   const sorted=durationsMs.slice().sort((a,b)=>a-b)
   const medianMs=(sorted[Math.floor((count-1)/2)]+sorted[Math.floor(count/2)])/2
@@ -142,8 +142,8 @@ async function measure(renderer:Renderer,scene:Scene,quality:Quality,target:numb
   }
   find('tbody').prepend(row)
   find('#results').hidden=false
-  const note=renderer.software?'ソフトウェア描画を検出しました。GPU での性能は確認できません。':''
-  find('#device').textContent=note+'　'+(renderer.hardware||'WebGL 2')+'　'+(renderer.lensAvailable?'HDR':'標準色域')
+  const note=renderer.software?'소프트웨어 렌더링을 감지했습니다. GPU 성능은 확인할 수 없습니다.':''
+  find('#device').textContent=note+'　'+(renderer.hardware||'WebGL 2')+'　'+(renderer.lensAvailable?'HDR':'표준 색역')
 }
 find<HTMLFormElement>('form').onsubmit=async e=>{
   e.preventDefault()
@@ -153,7 +153,7 @@ find<HTMLFormElement>('form').onsubmit=async e=>{
   feedback.textContent=''
   document.body.classList.add('measuring')
   find('#stage').hidden=false
-  status.textContent='空を描く準備をしています'
+  status.textContent='하늘을 그릴 준비를 하고 있습니다'
   try{
     await pause()
     size[0]=Number(value('#width'));size[1]=size[0]*9/16
@@ -169,9 +169,9 @@ find<HTMLFormElement>('form').onsubmit=async e=>{
     for(const q of list){
       await measure(model,value('#scene') as Scene,q,Number(value('#count')))
     }
-    feedback.textContent='計測が完了しました。'
+    feedback.textContent='측정이 완료되었습니다.'
   }catch(e){
-    feedback.textContent=e instanceof Error?e.message:'WebGL 2 をご確認ください。'
+    feedback.textContent=e instanceof Error?e.message:'WebGL 2를 확인해 주세요.'
   }finally{
     document.body.classList.remove('measuring')
     find('#stage').hidden=true

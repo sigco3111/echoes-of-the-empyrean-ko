@@ -12,7 +12,7 @@ export function makePilot(options={}) {
     const plan=()=>{
       if (g.state!=='playing' || !p.hp) return
       let next = g.objective.target
-      if (g.combat && g.objective.marker!=='星印') {
+      if (g.combat && g.objective.marker!=='별인') {
         const attacker=g.lock || g.nearest(Infinity,p.yaw)
         const near=distance(attacker.pos,pos)-attacker.radius
         if(g.waveStart!==lastWave){lastWave=g.waveStart;fightTime=t}
@@ -50,7 +50,7 @@ export function makePilot(options={}) {
         if (pos.z < -10.6 && pos.z>-16) held.add('Space')
         return
       }
-      if (g.stones<3 && itinerary.length && !(j.rings>0 && g.objective.marker==='風の輪')) {
+      if (g.stones<3 && itinerary.length && !(j.rings>0 && g.objective.marker==='바람의 고리')) {
         const i=itinerary.find(i=>!(j.stones&(1<<i)))
         if (i!==undefined && g.arena!==i) {
           next=({2:{x:-56,y:9,z:-67},3:{x:47,y:2.6,z:-71},4:{x:-29,y:19,z:-119}})[i]
@@ -59,7 +59,7 @@ export function makePilot(options={}) {
       if (!next) return
       const dist=distance(pos,next)
       const ring = next===g.activeRing || next.y===2.6
-      const sky=ring || (dist>22 && g.objective.marker!=='星印') || (p.flying && dist>6.2)
+      const sky=ring || (dist>22 && g.objective.marker!=='별인') || (p.flying && dist>6.2)
       if(t-lastSample>.7) {
         if (previous.has('KeyW') && Math.hypot(pos.x-priorX,pos.z-priorZ)<1.3) avoidUntil=t+1.1
         priorX=pos.x;priorZ=pos.z;lastSample=t

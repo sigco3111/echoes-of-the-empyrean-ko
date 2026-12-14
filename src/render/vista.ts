@@ -118,7 +118,7 @@ export class Vista{
   private readonly petals=petals()
   constructor(){
     this.root.add(this.city,this.dial,this.petals)
-    this.root.name='遠都の環'
+    this.root.name='원도의 고리'
     this.dial.position.set(-4.53,3.84,-32)
     this.petals.position.set(-.17,1.55,0)
   }

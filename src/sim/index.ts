@@ -180,7 +180,7 @@ export class Game implements Simulation {
     if (p.level > level) {
       p.hp = p.maxHp
       p.mp = p.maxMp
-      this.emit('level',{amount:p.level,text:'レベル ' + p.level + '　HP・MP回復'})
+      this.emit('level',{amount:p.level,text:'레벨 ' + p.level + ' HP·MP 회복'})
     }
   }
 
@@ -188,7 +188,7 @@ export class Game implements Simulation {
     this.wardSteps = this.charge = 0
     this.lock = null
     this.syncPickups()
-    this.emit('story',{text:'「置いていかれる痛みを、あなたが知るものか。」'})
+    this.emit('story',{text:'"버림받는 아픔을 네가 알기나 해?"'})
   }
 
   onKilled(foe:Foe) {
@@ -213,8 +213,8 @@ export class Game implements Simulation {
       j.equipped.blade = 'dawn'
       p.stamina = p.maxStamina
       p.potions = Math.max(p.potions,3)
-      this.emit('pickup',{variant:3,text:'星の翼を解放　白環の煌刃を装備'})
-      this.emit('story',{text:'花と水と星。三つの響石に、最後の鐘の音が眠る。'})
+      this.emit('pickup',{variant:3,text:'별의 날개 해방 백환의 빛나는 칼날 장착'})
+      this.emit('story',{text:'꽃과 물과 별. 세 개의 향석에 마지막 종소리가 잠들어 있다.'})
     } else if (foe.id%10 === 1 && p.potions < 9) {
       this.drops.push({
         kind:'potion', id:DROP+foe.id, pos:foe.pos.clone(), yaw:0, radius:2.3, active:true
@@ -247,7 +247,7 @@ export class Game implements Simulation {
     this.arena = j.checkpoint
     this.nextWave = this.time + .85
     this.emit('respawn')
-    this.emit('toast',{text:j.wings ? 'F で翼を開き、Space で上昇' : '石橋の端で Space を長押し'})
+    this.emit('toast',{text:j.wings ? 'F로 날개를 펴고 Space로 상승' : '석교 끝에서 Space 길게 누르기'})
     this.syncPickups()
   }
 
@@ -264,7 +264,7 @@ export class Game implements Simulation {
     this.nextWave = this.time + .5
     this.syncPickups()
     if (i===5 && this.journey.road<ROAD.length) {
-      this.emit('story',{text:this.stones<3 ? '鐘楼は沈黙している。まだ響石が足りない。' : '鐘楼の封印が解けない。空に浮かぶ輪をたどろう。'})
+      this.emit('story',{text:this.stones<3 ? '종루는 침묵하고 있다. 아직 향석이 부족하다.' : '종루의 봉인이 풀리지 않는다. 하늘에 떠 있는 고리를 따라가자.'})
       return
     }
     const j = this.journey
@@ -272,9 +272,9 @@ export class Game implements Simulation {
       j.checkpoint = i
       this.emit('checkpoint',{text:this.checkpoint})
       this.save()
-      if (i===2 && !j.petals) this.emit('story',{text:'「鐘が鳴ったら、この樹の下で。」　誰の約束だろう。'})
-      if (i===3 && !j.rings) this.emit('story',{text:'風の底に、ずっと昔の声が沈んでいる。'})
-      if (i===4 && !j.stars) this.emit('story',{text:'星図が瞬いた。三つの星を、順に結ぼう。'})
+      if (i===2 && !j.petals) this.emit('story',{text:'"종이 울리면 이 나무 아래에서." 누구와의 약속일까.'})
+      if (i===3 && !j.rings) this.emit('story',{text:'바람 밑에 아주 오래된 목소리가 가라앉아 있다.'})
+      if (i===4 && !j.stars) this.emit('story',{text:'별지도가 반짝였다. 세 개의 별을 순서대로 잇자.'})
     }
   }
 
@@ -311,9 +311,9 @@ export class Game implements Simulation {
     if (i===5) {
       const boss = this.boss!
       this.emit('boss',{pos:boss.pos,enemy:boss.id})
-      this.emit('story',{text:'「別れを告げるあの音を、二度と響かせはしない。」'})
+      this.emit('story',{text:'"이별을 알리는 그 소리를 두 번 다시 울리게 하지 않겠어."'})
     } else if (i===1 && group[0].wave===3) {
-      this.emit('story',{text:'あの翼……翼冠の使徒が、私の力を封じている。'})
+      this.emit('story',{text:'저 날개…… 익관의 사도가 내 힘을 봉하고 있어.'})
     }
   }
 
@@ -361,11 +361,11 @@ export class Game implements Simulation {
     this.charge = 0
     if (item.id===START) {
       this.lesson = false
-      this.emit('toast',{text:'石橋の切れ目で Space を長押し'})
+      this.emit('toast',{text:'석교 끊어진 곳에서 Space 길게 누르기'})
     } else if (item.id<WARD) {
       this.journey.stars++
       this.nextWave = Math.max(this.nextWave,this.time+.72)
-      this.emit('pickup',{variant:4,text:'星印が灯った　'+this.journey.stars+' / 3'})
+      this.emit('pickup',{variant:4,text:'별인이 밝혀졌다 '+this.journey.stars+' / 3'})
     } else {
       const boss = this.boss
       if (!boss) return
@@ -374,10 +374,10 @@ export class Game implements Simulation {
       this.player.restore(this,Math.ceil(this.player.maxHp*.08))
       this.player.mp = Math.min(this.player.maxMp,this.player.mp+15)
       if (!boss.barrier) {
-        this.emit('story',{text:'「帰ったよ、鐘守さま。私の声が聴こえる？」'})
-        this.emit('pickup',{variant:6,text:'鐘守の結界を解いた'})
+        this.emit('story',{text:'"돌아왔어요, 종지기님. 제 목소리가 들리나요?"'})
+        this.emit('pickup',{variant:6,text:'종지기의 결계를 풀었다'})
         this.player.perfect = 3
-      } else this.emit('pickup',{variant:5,text:'結界を解く　'+this.wardSteps+' / 3'})
+      } else this.emit('pickup',{variant:5,text:'결계 풀기 '+this.wardSteps+' / 3'})
     }
   }
 
@@ -390,7 +390,7 @@ export class Game implements Simulation {
         j.chests |= 1<<i
         const reward = ITEMS[TREASURES[i].item]
         p.potions = Math.min(9,p.potions+1)
-        this.emit('pickup',{text:reward.name + ' を入手　I 装備'})
+        this.emit('pickup',{text:reward.name + ' 획득 I 장비'})
         this.emit('story',{text:LETTERS[i]})
         break
       }
@@ -400,11 +400,11 @@ export class Game implements Simulation {
           if (j.road===ROAD.length) {
             j.checkpoint = 5
             this.emit('checkpoint',{text:this.checkpoint})
-            this.emit('toast',{text:'鐘楼の封印が解けた　F で着地'})
+            this.emit('toast',{text:'종루의 봉인이 풀렸다 F로 착지'})
           }
         } else {
           j.rings++
-          if (j.rings===HOOPS.length) this.emit('story',{text:'水音が変わった。庭に降りて、守護者のもとへ。'})
+          if (j.rings===HOOPS.length) this.emit('story',{text:'물소리가 바뀌었다. 정원에 내려가 수호자에게로.'})
         }
         p.stamina = Math.min(p.maxStamina,p.stamina+21)
         this.emit('ring',{pos:item.pos,yaw:item.yaw,variant:id>=PATH ? j.road : j.rings})
@@ -414,7 +414,7 @@ export class Game implements Simulation {
         break
       case 'shard':
         j.petals |= 1<<(id-PETAL)
-        this.emit('pickup',{variant:1,text:'聖樹の花片　' + count(j.petals) + ' / 3'})
+        this.emit('pickup',{variant:1,text:'성수의 꽃잎 ' + count(j.petals) + ' / 3'})
         break
       case 'resonance': {
         const i = id-STAR
@@ -427,7 +427,7 @@ export class Game implements Simulation {
         p.hp = p.maxHp
         p.mp = p.maxMp
         p.stamina = p.maxStamina
-        this.emit('resonance',{variant:i-1,text:STAR_NAMES[i]+'　'+reward.name+' を入手'})
+        this.emit('resonance',{variant:i-1,text:STAR_NAMES[i]+'　'+reward.name+' 획득'})
         this.emit('story',{text:MEMORY[i]})
         break
       }
@@ -435,7 +435,7 @@ export class Game implements Simulation {
         if (p.potions >= 9) return
         p.potions++
         this.drops.splice(this.drops.indexOf(item),1)
-        this.emit('pickup',{variant:2,text:'星露　+1'})
+        this.emit('pickup',{variant:2,text:'별이슬　+1'})
         break
     }
     this.rewards()
@@ -482,15 +482,15 @@ export class Game implements Simulation {
   private sceneHints() {
     if (!this.intro && this.time>1.2) {
       this.intro = true
-      this.emit('story',{text:'誰かが遠くで、私の名を呼んでいる。'})
+      this.emit('story',{text:'누군가 멀리서 내 이름을 부르고 있다.'})
     }
     if (this.player.flying && !this.firstFlight) {
       this.firstFlight = true
-      this.emit('toast',{text:'Space で上昇　X で下降　F で翼を閉じる'})
+      this.emit('toast',{text:'Space로 상승 X로 하강 F로 날개 접기'})
     }
     if (!this.skyHint && this.stones===3 && this.player.flying && !this.cleared) {
       this.skyHint = true
-      this.emit('story',{text:'三つの想いは、ひとりの鐘守のものだった。'})
+      this.emit('story',{text:'세 개의 마음은 한 종지기의 것이었다.'})
     }
   }
 

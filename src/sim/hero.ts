@@ -116,7 +116,7 @@ export class Hero implements Player {
 
   drink(game:Game) {
     if (!this.hp || this.hp >= this.maxHp || this.potions <= 0 || this.potionCooldown > 0) {
-      game.notice(!this.potions ? '星露を使い切った' : this.potionCooldown > 0 ? '星露はまだ使えない' : 'HPは満タンです')
+      game.notice(!this.potions ? '별이슬을 다 썼습니다' : this.potionCooldown > 0 ? '별이슬은 아직 사용할 수 없다' : 'HP가 가득 찼습니다')
       return false
     }
     this.potions--
@@ -162,14 +162,14 @@ export class Hero implements Player {
     const down = input.pressed
     if (down.has('Tab')) {
       game.lock = game.lock ? null : game.nearest(28,input.yaw)
-      if (!game.lock && !game.combat) game.notice('近くにロックオンできる敵がいない')
+      if (!game.lock && !game.combat) game.notice('근처에 록온할 수 있는 적이 없다')
     }
     if (down.has('KeyG')) game.usePotion()
     if (down.has('KeyF')) this.flightRequest = .92
     if (this.flightRequest > 0) {
       if (!game.wings) {
         this.flightRequest = 0
-        game.notice('白環の参道で星の翼を取り戻そう')
+        game.notice('백환의 참배길에서 별의 날개를 되찾자')
       }
       else if (this.flying) {
         this.flying = false
@@ -177,7 +177,7 @@ export class Hero implements Player {
         this.burstLift = this.flightRequest = 0
       } else if (this.stamina < 5) {
         this.flightRequest = 0
-        game.notice('地上でスタミナを回復しよう')
+        game.notice('지상에서 스태미나를 회복하자')
       }
       else if (!this.length || this.action === 'land' || (this.dealt && this.phase>.5)) {
         this.flying = true
@@ -255,11 +255,11 @@ export class Hero implements Player {
 
   private beginSkill(game:Game,key:Skill) {
     if (this.cooldown[key] > 0) {
-      game.notice(SKILLS[key].name + 'はまだ使えない')
+      game.notice(SKILLS[key].name + '은(는) 아직 사용할 수 없다')
       return
     }
     if (this.mp < SKILLS[key].cost) {
-      game.notice('通常攻撃を当ててMPを回復しよう')
+      game.notice('일반 공격을 적중해 MP를 회복하자')
       return
     }
     this.mp -= SKILLS[key].cost
@@ -289,7 +289,7 @@ export class Hero implements Player {
       if (this.beginDodge(game)) this.pending = null
       else if (this.stamina < 17) {
         this.pending = null
-        game.notice('スタミナが足りない')
+        game.notice('스태미나가 부족하다')
       }
     }
     if (this.pending==='guard' && this.action.startsWith('attack') && this.dealt && this.stamina>=8) {
@@ -472,7 +472,7 @@ export class Hero implements Player {
       if (this.stamina <= 0) {
         this.flying = false
         this.autoGlide = true
-        game.notice('翼を休めよう　X で降下')
+        game.notice('날개를 쉬게 하자 X로 하강')
       }
     }
     if (!this.flying && !this.grounded) {

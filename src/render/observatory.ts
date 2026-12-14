@@ -19,7 +19,7 @@ export class Observatory {
   private haze:T.ShaderMaterial
   private particles:T.Points
   constructor(){
-    this.root.name='星装の間'
+    this.root.name='별옷의 방'
     this.root.add(this.rings,this.inner,this.gems)
     this.haze=new T.ShaderMaterial({
       depthWrite:false,depthTest:false,

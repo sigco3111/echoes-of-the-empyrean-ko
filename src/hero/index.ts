@@ -20,7 +20,7 @@ export class Lucia {
   constructor(look:Look){
     this.body=new Body(look)
     this.root=this.body.root
-    this.root.name='星騎士 リュシア'
+    this.root.name='성기사 리시아'
     this.head=new Head(this.body.head,look)
     blendThroat(this.body.head,this.head.shapes[0].material as T.MeshPhysicalMaterial,this.body.throat)
     this.hair=new Hair(this.body.head,this.body.shoulders,look)

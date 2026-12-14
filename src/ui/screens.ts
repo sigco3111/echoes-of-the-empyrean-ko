@@ -6,8 +6,8 @@ import type {Prefs} from '../profile'
 import emblem from '../art/emblem.svg'
 
 const labels={
-  hair:['月白の波','天翔の尾','星織り'], poses:['静かな誓い','剣の構え','翼を広げる','勝利の祈り'],
-  palette:['月白','宵闇','陽炎'],lighting:['星明かり','夕映え','月夜']
+  hair:['월백의 물결','창공의 꼬리','별직조'], poses:['고요한 맹세','검의 자세','날개 펴기','승리의 기도'],
+  palette:['월백','땅거미','아지랑이'],lighting:['별빛','노을빛','달밤']
 }
 const palettes={
   hair:['#f5e5d6','#cddeff','#d6a170','#9b4971','#693c30','#212039'],
@@ -16,118 +16,118 @@ const palettes={
   cloth:['#172856','#0d5555','#6a1537','#382662','#242328','#d2c7b7']
 }
 const colorNames={
-  hair:['月白','氷銀','蜂蜜','藤紅','栗','夜紺'],
-  skin:['白桃','象牙','杏','小麦','琥珀','褐色'],
-  eyes:['碧雲','瑠璃','翡翠','金茶','紫苑','鳶'],
-  cloth:['群青','孔雀','深紅','菖蒲','黒曜','白金']
+  hair:['월백','빙은','꿀빛','등홍','밤색','밤곤'],
+  skin:['백도','상아','살구','밀빛','호박','갈색'],
+  eyes:['벽운','유리','비취','금차','자연','솔개'],
+  cloth:['군청','공작','심홍','창포','흑요','백금']
 }
-const titleMark=`<h1 class="wordmark"><img src="${emblem}" alt="天穹の残響"><span>Echoes of the Empyrean</span></h1>`
-const duration=(t:number)=>Math.floor(t/60)+'分 '+Math.floor(t%60)+'秒'
+const titleMark=`<h1 class="wordmark"><img src="${emblem}" alt="천궁의 잔향"><span>Echoes of the Empyrean</span></h1>`
+const duration=(t:number)=>Math.floor(t/60)+'분 '+Math.floor(t%60)+'초'
 const titleCmd=(id:string,l:string,em=false)=>act(id,l,icon('star')+'<b>'+l+'</b>'+icon('star'),'titleCmd'+(em?' active':''))
 export function title(save:SaveSummary|null,p:Prefs){
   return `<div class="opening scene">
    <section class="titles">
     ${titleMark}
-    <nav aria-label="タイトル">
-      ${save?titleCmd('continue','つづきから',true):''}
-      ${titleCmd('new','旅を始める',!save)}
-      ${titleCmd('atelier','星装の間')}
-      ${titleCmd('settings','環境設定')}
+    <nav aria-label="타이틀">
+      ${save?titleCmd('continue','이어하기',true):''}
+      ${titleCmd('new','여행 시작',!save)}
+      ${titleCmd('atelier','별옷의 방')}
+      ${titleCmd('settings','환경 설정')}
     </nav>
-    ${save?`<p class="lastSave">Lv. ${save.level}　${scrub(save.checkpoint)}　${time(save.elapsed)}${save.cleared?'　クリア済み':''}</p>`:''}
+    ${save?`<p class="lastSave">Lv. ${save.level}　${scrub(save.checkpoint)}　${time(save.elapsed)}${save.cleared?'　클리어 완료':''}</p>`:''}
    </section>
-   <div class="minor">${circle('sound',p.muted?'消音を解除':'消音',p.muted?'mute':'sound')}${circle('controls','操作方法','keys')}${circle('full','全画面を切り替える','full')}</div>
+   <div class="minor">${circle('sound',p.muted?'음소거 해제':'음소거',p.muted?'mute':'sound')}${circle('controls','조작 방법','keys')}${circle('full','전체 화면 전환','full')}</div>
   </div>`
 }
 const range=(cmd:string,name:string,value:number,min=0,max=100,step=1,suffix='')=>
  `<label class="slider"><span>${name}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" data-range="${cmd}" aria-label="${name}"><output>${value}${suffix}</output></label>`
 function chooser(label:string,id:string,items:string[],selected:number){
   return `<div class="row"><span>${label}</span><div class="variants">
-    ${act(id+'-','前の'+label,icon('left'))}<b>${items[selected]}</b>${act(id+'+','次の'+label,icon('right'))}
+    ${act(id+'-','이전'+label,icon('left'))}<b>${items[selected]}</b>${act(id+'+','다음'+label,icon('right'))}
     </div></div>`
 }
 function colour(label:string,id:keyof typeof palettes,l:Look){
   const slots=palettes[id].map((c,i)=>`<button type="button" class="sample" aria-pressed="${l[id]===c}" aria-label="${label}・${colorNames[id][i]}" title="${colorNames[id][i]}" data-cmd="tint:${id}:${c}" style="--tint:${c}"></button>`).join('')
   return `<div class="row"><span>${label}</span><div class="pigments">${slots}</div></div>`
 }
-const wardrobeTabs=['外観','顔立ち','鑑賞']
+const wardrobeTabs=['외관','얼굴','감상']
 export function viewer(l:Look,tab:number,cam:Director['viewer'],starting:boolean,preset:number){
   const panel=tab===0?`
-      <div class="row"><span>装い</span><div class="opts">${labels.palette.map((n,i)=>option('preset:'+i,n,i===preset)).join('')}</div></div>
-      ${chooser('髪型','hair',labels.hair,l.hairStyle)}
-      ${colour('髪色','hair',l)}${colour('瞳','eyes',l)}${colour('肌','skin',l)}${colour('衣装','cloth',l)}`:
+      <div class="row"><span>차림</span><div class="opts">${labels.palette.map((n,i)=>option('preset:'+i,n,i===preset)).join('')}</div></div>
+      ${chooser('헤어스타일','hair',labels.hair,l.hairStyle)}
+      ${colour('머리색','hair',l)}${colour('눈동자','eyes',l)}${colour('피부','skin',l)}${colour('의상','cloth',l)}`:
     tab===1?`
-      ${range('face:jaw','輪郭',Math.round(l.jaw*100),-100)}
-      ${range('face:eyeSize','目の大きさ',Math.round(l.eyeSize*100),-100)}
-      ${range('face:nose','鼻筋',Math.round(l.nose*100),-100)}
-      ${colour('瞳','eyes',l)}${colour('肌','skin',l)}`:`
-      ${chooser('照明','light',labels.lighting,cam.light)}
-      ${chooser('ポーズ','pose',labels.poses,cam.pose)}
-      ${range('portraitZoom','拡大',Math.round(cam.zoom*100),0,110)}
-      <div class="row"><span>視点</span><div class="opts">${['正面','横顔','後ろ'].map((n,i)=>option('angle:'+i,n,Math.cos(cam.yaw+i*Math.PI/2)>.999)).join('')}</div></div>
-      <div class="row"><span>撮影</span>${key('capture','画像を保存','J')}</div>`
+      ${range('face:jaw','윤곽',Math.round(l.jaw*100),-100)}
+      ${range('face:eyeSize','눈 크기',Math.round(l.eyeSize*100),-100)}
+      ${range('face:nose','콧대',Math.round(l.nose*100),-100)}
+      ${colour('눈동자','eyes',l)}${colour('피부','skin',l)}`:`
+      ${chooser('조명','light',labels.lighting,cam.light)}
+      ${chooser('포즈','pose',labels.poses,cam.pose)}
+      ${range('portraitZoom','확대',Math.round(cam.zoom*100),0,110)}
+      <div class="row"><span>시점</span><div class="opts">${['정면','옆모습','뒷모습'].map((n,i)=>option('angle:'+i,n,Math.cos(cam.yaw+i*Math.PI/2)>.999)).join('')}</div></div>
+      <div class="row"><span>촬영</span>${key('capture','이미지 저장','J')}</div>`
   return `<div class="viewer scene">
-     <div class="chapter">${icon('sigil')}${top('Celestial Atelier',starting?'星騎士の選択':'星装の間')}</div>
+     <div class="chapter">${icon('sigil')}${top('Celestial Atelier',starting?'성기사 선택':'별옷의 방')}</div>
      <aside class="editor sidePanel">
-       <header>${top('Lucia','星騎士　リュシア')}${circle('restoreLook','初期の姿に戻す','reset')}</header>
+       <header>${top('Lucia','성기사 리시아')}${circle('restoreLook','초기 모습으로','reset')}</header>
        <nav class="tabs">${wardrobeTabs.map((n,i)=>option('page:'+i,n,i===tab)).join('')}</nav>
        <div class="wardrobe">${panel}</div>
-       ${action('commit',starting?'この姿で旅立つ':'この姿を保存')}
+       ${action('commit',starting?'이 모습으로 출발':'이 모습 저장')}
      </aside>
      <nav class="poseNav">
-       ${act('portrait','顔を拡大',icon('face')+'顔')}
-       ${act('body','全身を表示',icon('body')+'全身')}
+       ${act('portrait','얼굴 확대',icon('face')+'얼굴')}
+       ${act('body','전신 보기',icon('body')+'전신')}
        <i></i>
-       ${act('angle:0','正面を向く',icon('rotate')+'正面')}
-       ${act('pose+','次のポーズ',icon('wing')+'ポーズ')}
-       ${act('light+','照明を変える',icon('star')+'照明')}
+       ${act('angle:0','정면 보기',icon('rotate')+'정면')}
+       ${act('pose+','다음 포즈',icon('wing')+'포즈')}
+       ${act('light+','조명 변경',icon('star')+'조명')}
      </nav>
-     <footer class="tips">${key('back','戻る','Esc')}<span>ドラッグで回転　ホイールで拡大</span>${key('hide','表示を隠す','H')}</footer>
+     <footer class="tips">${key('back','돌아가기','Esc')}<span>드래그로 회전, 휠로 확대</span>${key('hide','표시 숨기기','H')}</footer>
   </div>`
 }
 const split=(code:string,name:string,options:string[],index:number)=>`<div class="row"><span>${name}</span><div class="opts">${options.map((n,i)=>option('setting:'+code+':'+i,n,i===index)).join('')}</div></div>`
 export function settings(p:Prefs,software:boolean){
-  return overlay('Options','環境設定',`
+  return overlay('Options','환경 설정',`
    <div class="preferences">
-    ${split('quality','画質',['高','中','低'],['high','medium','low'].indexOf(p.quality))}
-    ${split('dynamic','動的解像度',['オフ','オン'],+p.dynamic)}
-    ${split('shake','画面の揺れ',['オフ','オン'],+p.shake)}
-    ${split('autoLock','マウス視点の固定',['オフ','オン'],+p.autoLock)}
-    ${range('sensitivity','視点の感度',Math.round(p.sensitivity*100),25,250,5)}
+    ${split('quality','화질',['높음','중간','낮음'],['high','medium','low'].indexOf(p.quality))}
+    ${split('dynamic','동적 해상도',['끄기','켜기'],+p.dynamic)}
+    ${split('shake','화면 흔들림',['끄기','켜기'],+p.shake)}
+    ${split('autoLock','마우스 시점 고정',['끄기','켜기'],+p.autoLock)}
+    ${range('sensitivity','시점 감도',Math.round(p.sensitivity*100),25,250,5)}
     ${rule()}
-    ${range('master','全体音量',Math.round(p.master*100))}
-    ${range('sound','効果音',Math.round(p.sound*100))}
-    ${split('muted','消音',['オフ','オン'],+p.muted)}
-    ${software?'<p class="slowNotice">動作が重い場合は、ブラウザのグラフィック アクセラレーションを有効にしてください。</p>':''}
-    <div class="panelFoot">${key('full','全画面','F10')}${act('archive','セーブの移行',icon('star')+'セーブの移行','transfer')}${key('back','閉じる','Esc')}</div>
+    ${range('master','전체 음량',Math.round(p.master*100))}
+    ${range('sound','효과음',Math.round(p.sound*100))}
+    ${split('muted','음소거',['끄기','켜기'],+p.muted)}
+    ${software?'<p class="slowNotice">동작이 무거우면 브라우저의 그래픽 가속을 켜 주세요.</p>':''}
+    <div class="panelFoot">${key('full','전체 화면','F10')}${act('archive','세이브 옮기기',icon('star')+'세이브 옮기기','transfer')}${key('back','닫기','Esc')}</div>
    </div>`,'options')
 }
 export function overlay(subtitle:string,title:string,body:string,css=''){
-  return `<section class="shade"><article class="dialog ${css}" role="dialog" aria-modal="true" aria-label="${title}">${circle('back','戻る','close')}${top(subtitle,title)}${body}</article></section>`
+  return `<section class="shade"><article class="dialog ${css}" role="dialog" aria-modal="true" aria-label="${title}">${circle('back','돌아가기','close')}${top(subtitle,title)}${body}</article></section>`
 }
 export function controls(){
   const group=(lbl:string,rows:string[][])=>`<section><h3>${lbl}</h3>${rows.map(([k,n])=>`<div><span>${n}</span>${glyph(k)}</div>`).join('')}</section>`
-  return overlay('Controls','操作方法',`
+  return overlay('Controls','조작 방법',`
    <div class="manual">
-    ${group('移動と飛行',[
-      ['W A S D','移動'],['Z 長押し','歩く'],['マウス / ← ↑ ↓ →','視点移動'],['ホイール','カメラの距離'],['Shift','回避 ／ 長押しで疾走'],
-      ['Space','ジャンプ ／ 長押しで滑空'],['F','飛行を切り替える'],['Space / X','飛行中の上昇 ／ 下降']
+    ${group('이동과 비행',[
+      ['W A S D','이동'],['Z 길게 누르기','걷기'],['마우스 / ← ↑ ↓ →','시점 이동'],['휠','카메라 거리'],['Shift','회피 / 길게 눌러 질주'],
+      ['Space','점프 / 길게 눌러 활공'],['F','비행 전환'],['Space / X','비행 중 상승 / 하강']
     ])}
-    ${group('戦闘',[
-      ['左クリック','通常攻撃 ／ 長押しで連撃'],['右クリック','防御 ／ 直前の防御で反撃'],['Tab','ロックオン ／ 解除'],['Shift','直前に回避して反撃の好機'],
-      ['Q',SKILLS.q.name+'　突進'],['E',SKILLS.e.name+'　範囲攻撃・回復'],['R',SKILLS.r.name+'　星の雨'],['G','星露で体力を回復']
+    ${group('전투',[
+      ['왼쪽 클릭','일반 공격 / 길게 눌러 연격'],['오른쪽 클릭','방어 / 직전 방어로 반격'],['Tab','록온 / 해제'],['Shift','직전 회피로 반격 기회'],
+      ['Q',SKILLS.q.name+' 돌진'],['E',SKILLS.e.name+' 범위 공격·회복'],['R',SKILLS.r.name+' 별의 비'],['G','별이슬로 체력 회복']
     ])}
-    ${group('メニュー',[
-      ['I','装備と所持品'],['C','星装の間'],['N','星図と記憶'],['P','フォトモード'],['H','画面表示の切替'],['J','画像を保存'],['M','消音'],['F10','全画面'],['Esc','メニュー ／ 戻る']
+    ${group('메뉴',[
+      ['I','장비와 소지품'],['C','별옷의 방'],['N','별지도와 기억'],['P','포토 모드'],['H','화면 표시 전환'],['J','이미지 저장'],['M','음소거'],['F10','전체 화면'],['Esc','메뉴 / 돌아가기']
     ])}
-   </div><p class="footnote">飛行は白環の参道で解放されます。視点を固定しない場合は中ボタンのドラッグでも回転できます。</p>
-   ${key('back','戻る','Esc')}`,'help')
+   </div><p class="footnote">비행은 백환의 참배길에서 해금됩니다. 시점을 고정하지 않으면 가운데 버튼 드래그로도 회전할 수 있습니다.</p>
+   ${key('back','돌아가기','Esc')}`,'help')
 }
 export function pause(game:Game){
- const actions=[['back','冒険に戻る'],['items','装備と所持品'],['chart','星図と記憶'],['atelier','星装の間'],['photo','フォトモード']]
- if(game.cleared)actions.push(['rematch','鐘守に再挑戦'])
- actions.push(['controls','操作方法'],['settings','環境設定'],['save','進行を保存'],['home','タイトルへ'])
- return overlay('Respite','旅の記録',`
+ const actions=[['back','모험으로 돌아가기'],['items','장비와 소지품'],['chart','별지도와 기억'],['atelier','별옷의 방'],['photo','포토 모드']]
+ if(game.cleared)actions.push(['rematch','종지기에게 재도전'])
+ actions.push(['controls','조작 방법'],['settings','환경 설정'],['save','진행 저장'],['home','타이틀로'])
+ return overlay('Respite','여행 기록',`
    <p class="summary">${game.checkpoint}　／　Lv. ${game.player.level}　／　${time(game.elapsed)}</p>
    ${rule('sigil')}
    <nav class="rest">${actions.map(([k,v])=>titleCmd(k,v)).join('')}</nav>`,game.cleared?'pauseMenu afterBell':'pauseMenu')
@@ -139,75 +139,75 @@ export function inventory(game:Game,slot:'blade'|'charm',selected:string){
     return `<span>${n}<b>${v}${suffix}</b>${d?`<em class="${d<0?'minus':''}">${d<0?'':'+'}${d}</em>`:''}</span>`
   }
   return `<div class="inventory scene">
-    <div class="chapter">${icon('charm')}${top('Relics','装備と所持品')}</div>
+    <div class="chapter">${icon('charm')}${top('Relics','장비와 소지품')}</div>
     <aside class="ledger sidePanel">
-     <header>${top('Lv. '+p.level+'　Lucia','星騎士　リュシア')}<span>経験値　${p.xp} / ${p.nextXp}</span></header>
-     <div class="stats">${stat('攻撃',p.attack+item.attack-old.attack,p.attack)}${stat('防御',p.defense+item.defense-old.defense,p.defense,'%')}${stat('最大HP',p.maxHp+item.hp-old.hp,p.maxHp)}</div>
-     <nav class="tabs">${option('slot:blade','星剣',slot==='blade')}${option('slot:charm','護符',slot==='charm')}</nav>
-     <div class="bag">${p.inventory.filter(id=>ITEMS[id].slot===slot).map(id=>`<button class="relic" data-cmd="choose:${id}" aria-pressed="${id===selected}">${icon(slot)}${ITEMS[id].name}<small>${id===equipped?'装備中':''}</small></button>`).join('')}</div>
+     <header>${top('Lv. '+p.level+'　Lucia','성기사 리시아')}<span>경험치 ${p.xp} / ${p.nextXp}</span></header>
+     <div class="stats">${stat('공격',p.attack+item.attack-old.attack,p.attack)}${stat('방어',p.defense+item.defense-old.defense,p.defense,'%')}${stat('최대 HP',p.maxHp+item.hp-old.hp,p.maxHp)}</div>
+     <nav class="tabs">${option('slot:blade','성검',slot==='blade')}${option('slot:charm','호부',slot==='charm')}</nav>
+     <div class="bag">${p.inventory.filter(id=>ITEMS[id].slot===slot).map(id=>`<button class="relic" data-cmd="choose:${id}" aria-pressed="${id===selected}">${icon(slot)}${ITEMS[id].name}<small>${id===equipped?'장착 중':''}</small></button>`).join('')}</div>
      <div class="inscription"><strong>${item.name}</strong><p>${item.description}</p></div>
-     ${selected===equipped?`<p class="worn">${icon('star')} 装備中</p>`:action('equip','装備する')}
-     <div class="row potions">${icon('potion')}星露　×${p.potions}<small>HPを48％回復</small>${key('drink','使う','G')}</div>
+     ${selected===equipped?`<p class="worn">${icon('star')} 장착 중</p>`:action('equip','장착하기')}
+     <div class="row potions">${icon('potion')}별이슬 ×${p.potions}<small>HP 48% 회복</small>${key('drink','사용','G')}</div>
     </aside>
-    <footer class="tips">${key('back','戻る','Esc')}<span>ドラッグで回転</span></footer>
+    <footer class="tips">${key('back','돌아가기','Esc')}<span>드래그로 회전</span></footer>
   </div>`
 }
 export function photo(cam:Director['photo']){
  return `<div class="photo scene">
-   <div class="chapter">${icon('camera')}${top('Photograph','フォトモード')}</div>
+   <div class="chapter">${icon('camera')}${top('Photograph','포토 모드')}</div>
    <aside class="lens sidePanel">
-    ${range('fov','画角',Math.round(cam.fov),16,78)}
-    ${range('height','注視点の高さ',Math.round(cam.height*100),8,240,1)}
-    <div class="row"><span>背景ぼかし</span><div class="opts">${['切','弱','強'].map((l,i)=>option('aperture:'+i,l,cam.aperture===i)).join('')}</div></div>
-    ${action('capture','画像を保存')}
+    ${range('fov','화각',Math.round(cam.fov),16,78)}
+    ${range('height','주시점 높이',Math.round(cam.height*100),8,240,1)}
+    <div class="row"><span>배경 흐림</span><div class="opts">${['끔','약','강'].map((l,i)=>option('aperture:'+i,l,cam.aperture===i)).join('')}</div></div>
+    ${action('capture','이미지 저장')}
    </aside>
-   <footer class="tips">${key('back','戻る','Esc')}<span>ドラッグで回転　ホイールで拡大</span>${key('hide','表示を隠す','H')}</footer>
+   <footer class="tips">${key('back','돌아가기','Esc')}<span>드래그로 회전, 휠로 확대</span>${key('hide','표시 숨기기','H')}</footer>
  </div>`
 }
 export function death(g:Game){
-  return `<section class="loss scene"><div>${icon('wing')}${top('Fallen Star','星は再び昇る')}<p>${scrub(g.checkpoint)}から再開</p>${action('retry','再挑戦')}${act('home','タイトルへ','タイトルへ','quiet')}</div></section>`
+  return `<section class="loss scene"><div>${icon('wing')}${top('Fallen Star','별은 다시 떠오른다')}<p>${scrub(g.checkpoint)}부터 다시 시작</p>${action('retry','재도전')}${act('home','타이틀로','타이틀로','quiet')}</div></section>`
 }
 export function ending(g:Game){
   return `<div class="ending scene">
-   <section><div class="lastLine"><span>「おかえりなさい、リュシア。」</span></div>
-   <div class="closing">${icon('sigil')}${top('Journey Complete','天穹の残響')}${rule()}
-    <p>別れを告げた鐘が、今日は帰りを告げている。</p>
-    <div class="results"><b>響石　${g.stones} / 3</b><b>Lv. ${g.player.level}</b><b>${duration(g.elapsed)}</b></div>
-    <nav>${action('roam','目覚めた空を巡る')}${act('retry','鐘守に再挑戦','鐘守に再挑戦','quiet')}${act('home','タイトルへ','タイトルへ','quiet')}</nav></div></section>
+   <section><div class="lastLine"><span>"돌아오셨어요, 리시아."</span></div>
+   <div class="closing">${icon('sigil')}${top('Journey Complete','천궁의 잔향')}${rule()}
+    <p>이별을 알리던 종이 오늘은 귀환을 알리고 있다.</p>
+    <div class="results"><b>향석 ${g.stones} / 3</b><b>Lv. ${g.player.level}</b><b>${duration(g.elapsed)}</b></div>
+    <nav>${action('roam','깨어난 하늘을 누비기')}${act('retry','종지기에게 재도전','종지기에게 재도전','quiet')}${act('home','타이틀로','타이틀로','quiet')}</nav></div></section>
    </div>`
 }
 export function confirmRematch(){
-  return overlay('The Last Guardian','鐘守に再挑戦しますか',`
-    <p class="confirm">記録を更新し、鐘楼から再開します。<br>集めた響石と手紙は残ります。<br>鐘守から得た経験値と星剣は、<br>もう一度勝利すると戻ります。</p>
-    ${action('toBell','鐘楼へ向かう')}${act('back','やめる','やめる','quiet')}`,'confirmNew')
+  return overlay('The Last Guardian','종지기에게 다시 도전할까요',`
+    <p class="confirm">기록을 갱신하고 종루에서 다시 시작합니다.<br>모은 향석과 편지는 남습니다.<br>종지기에게서 얻은 경험치와 성검은<br>다시 승리하면 돌아옵니다.</p>
+    ${action('toBell','종루로 향하기')}${act('back','그만두기','그만두기','quiet')}`,'confirmNew')
 }
 export function confirmNew(){
-  return overlay('New Journey','新しい旅を始めますか',`
-    <p class="confirm">現在の冒険の記録は、新しい記録に置き換わります。<br>星騎士の外観は引き継がれます。</p>
-    ${action('start','新しい旅を始める')}${act('back','やめる','やめる','quiet')}`,'confirmNew')
+  return overlay('New Journey','새 여행을 시작할까요',`
+    <p class="confirm">현재 모험 기록은 새 기록으로 대체됩니다.<br>성기사 외관은 이어집니다.</p>
+    ${action('start','새 여행 시작')}${act('back','그만두기','그만두기','quiet')}`,'confirmNew')
 }
 
 function archiveLabel(save:SaveSummary){
   return '<b>'+scrub(save.checkpoint)+'</b>　Lv. '+save.level+'　'+time(save.elapsed)+
-    '<br>響石　'+save.stones+' / 3　'+(save.cleared?'クリア済み':save.wings?'飛行可能':'旅立ち')
+    '<br>향석 '+save.stones+' / 3　'+(save.cleared?'클리어 완료':save.wings?'비행 가능':'출발')
 }
 export function archive(save:SaveSummary|null,title:boolean){
-  const summary=save?archiveLabel(save):'まだ冒険の記録がありません'
-  const buttons=(save?titleCmd('exportRecord','記録を書き出す'):'')+
-    (title?titleCmd('readRecord','ファイルを選ぶ')+'<input id="recordFile" type="file" accept=".json,application/json" aria-label="旅の記録" hidden>':'')
-  return overlay('Journey archive','セーブの移行',
+  const summary=save?archiveLabel(save):'아직 모험 기록이 없습니다'
+  const buttons=(save?titleCmd('exportRecord','기록 내보내기'):'')+
+    (title?titleCmd('readRecord','파일 선택')+'<input id="recordFile" type="file" accept=".json,application/json" aria-label="여행 기록" hidden>':'')
+  return overlay('Journey archive','세이브 옮기기',
     '<p class="summary">'+summary+'</p>'+rule('sigil')+
     '<nav class="rest">'+buttons+'</nav>'+
-    '<p class="footnote">旅の進行と星騎士の外見を一緒に保存します。<br>'+
-    (title?'読み込む前にファイルの内容を確認できます。':'読み込みはタイトルの環境設定で行えます。')+
-    '</p>'+key('back','戻る','Esc'),'records')
+    '<p class="footnote">여행 진행과 성기사 외관을 함께 저장합니다.<br>'+
+    (title?'읽어 들이기 전에 파일 내용을 확인할 수 있습니다.':'읽기는 타이틀의 환경 설정에서 할 수 있습니다.')+
+    '</p>'+key('back','돌아가기','Esc'),'records')
 }
 export function confirmRecord(save:SaveSummary,current:SaveSummary|null){
-  return overlay('Journey archive','記録の確認',
+  return overlay('Journey archive','기록 확인',
     '<p class="summary">'+archiveLabel(save)+'</p>'+rule('sigil')+
-    (current?'<p class="confirm">現在の記録（'+scrub(current.checkpoint)+'　Lv. '+current.level+'）と<br>星騎士の外見が上書きされます。</p>':
-    '<p class="confirm">この端末の星騎士の外見を更新し、<br>旅の記録を保存します。</p>')+
-    action('installRecord','この記録を読み込む')+
-    '<div class="footnote">'+key('back','やめる','Esc')+'</div>','confirmNew records')
+    (current?'<p class="confirm">현재 기록('+scrub(current.checkpoint)+'　Lv. '+current.level+')와<br>성기사 외관이 덮어씌워집니다.</p>':
+    '<p class="confirm">이 기기의 성기사 외관을 갱신하고,<br>여행 기록을 저장합니다.</p>')+
+    action('installRecord','이 기록 불러오기')+
+    '<div class="footnote">'+key('back','그만두기','Esc')+'</div>','confirmNew records')
 }
 

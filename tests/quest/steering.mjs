@@ -9,7 +9,7 @@ export function steering(options={}) {
     const a=pilot(g)
     const p=g.player
     let v=a.yaw
-    if (g.journey.rings>=10&&!g.journey.won(3)&&!(g.journey.stones&8)&&g.objective.marker==='碧流の庭'&&g.arena===-1) {
+    if (g.journey.rings>=10&&!g.journey.won(3)&&!(g.journey.stones&8)&&g.objective.marker==='벽류의 정원'&&g.arena===-1) {
       const next=g.objective.target
       if(next&&Math.hypot(next.x-p.pos.x,next.z-p.pos.z)<17&&p.flying){
         v=Math.atan2(next.x-p.pos.x,next.z-p.pos.z)

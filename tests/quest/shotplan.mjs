@@ -15,7 +15,7 @@ export function replay(g,d,options={}){
     if(s.dx||s.dy)d.drag(s.dx,s.dy,'field',1)
     if(driver!==d&&(s.dx||s.dy))driver.drag(s.dx,s.dy,'field',1)
     const p=g.player
-    const locked=g.lock&&g.objective.marker!=='星印'?g.lock:null
+    const locked=g.lock&&g.objective.marker!=='별인'?g.lock:null
     const yaw=locked?Math.atan2(locked.pos.x-p.pos.x,locked.pos.z-p.pos.z):driver.yaw
     g.tick(dt,{yaw,pitch:driver.pitch,pressed,held:s.held})
     if(driver!==d)skip(driver)

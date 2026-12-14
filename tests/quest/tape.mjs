@@ -55,7 +55,7 @@ while((g.state==='playing'||g.state==='victory')&&g.elapsed<1100&&tape.length<24
   previous=controls.held
   if(dx||dy)d.drag(dx,dy,'field',1)
   const p=g.player
-  const locked=g.lock&&g.objective.marker!=='星印'?g.lock:null
+  const locked=g.lock&&g.objective.marker!=='별인'?g.lock:null
   const yaw=locked?Math.atan2(locked.pos.x-p.pos.x,locked.pos.z-p.pos.z):d.yaw
   g.tick(dt,{yaw,pitch:d.pitch,pressed,held:controls.held})
   d.open('game')
@@ -70,7 +70,7 @@ while((g.state==='playing'||g.state==='victory')&&g.elapsed<1100&&tape.length<24
   const n=tape.length
   if(excursion&&found!==g.journey.chests)excursion.order.push({n,island:Math.log2(g.journey.chests^found),mask:g.journey.chests})
   if(n%10===0||n<7||found!==g.journey.chests||g.events.some(e=>['level','boss','resonance','story','ring','checkpoint','victory'].includes(e.type)))
-    marks.push({n,hp:Math.ceil(p.hp)+' / '+p.maxHp,level:'Lv. '+p.level,zone:ISLANDS[g.arena]?.name||'雲海の空路',quest:g.objective.marker})
+    marks.push({n,hp:Math.ceil(p.hp)+' / '+p.maxHp,level:'Lv. '+p.level,zone:ISLANDS[g.arena]?.name||'운해의 하늘길',quest:g.objective.marker})
   if(excursion&&g.journey.chests===63)break
 }
 console.error(route,g.state,tape.length,g.elapsed,g.stones,g.journey.defeated.size)

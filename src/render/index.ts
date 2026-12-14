@@ -65,8 +65,8 @@ export class Renderer {
     this.film=new Film(this.gl)
     this.lights=new LightRig(this.scene,this.gl)
     this.scene.add(this.world,this.magic,this.portrait.root,this.vista.root,this.contact.mesh)
-    this.world.name='雲海の聖域'
-    this.magic.name='守護者と光'
+    this.world.name='운해의 성역'
+    this.magic.name='수호자와 빛'
     this.gl.setClearColor(0x122342)
   }
   get hardware(){return this.identity}
@@ -76,26 +76,26 @@ export class Renderer {
   get capable(){return this.gl.capabilities.isWebGL2}
   get lensAvailable(){return this.gl.extensions.has('EXT_color_buffer_float')}
   async loadCharacter(look:Look){
-    this.progress(.15,'星明かりを集めています')
+    this.progress(.15,'별빛을 모으고 있습니다')
     await Promise.all([loadSkin(),this.lights.ready])
-    this.progress(.46,'星騎士の装束を整えています')
+    this.progress(.46,'성기사의 복장을 갖추고 있습니다')
     await soon()
     this.actor=new Lucia(look)
     this.scene.add(this.actor.root)
-    this.progress(.58,'星装の間を開いています')
+    this.progress(.58,'별옷의 방을 열고 있습니다')
     await soon()
   }
   async loadWorld(){
     if(this.preparing)return this.preparing
     this.preparing=(async()=>{
-      this.progress(.64,'天空の遺跡を描いています')
+      this.progress(.64,'천공의 유적을 그리고 있습니다')
       await soon()
       this.aerie=new Aerie(this.world,true)
-      this.progress(.78,'守護者を呼び覚ましています')
+      this.progress(.78,'수호자를 깨우고 있습니다')
       await soon()
       this.effects=new Effects(this.magic)
       await Promise.all([this.aerie.ready,this.effects.ready])
-      this.progress(.91,'雲海へ向かっています')
+      this.progress(.91,'운해로 향하고 있습니다')
       await soon()
     })()
     return this.preparing

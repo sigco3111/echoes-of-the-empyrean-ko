@@ -33,7 +33,7 @@ function fatal(error:unknown){
   console.error(error)
   boot.hidden=false
   boot.classList.remove('done')
-  $('#boot section').innerHTML=`<h1>天穹の残響</h1><p>描画を開始できませんでした。<br>Chrome または Edge のグラフィック アクセラレーションと WebGL 2 をご確認ください。</p><button class="primary">もう一度起動</button>`
+  $('#boot section').innerHTML=`<h1>천궁의 잔향</h1><p>렌더링을 시작할 수 없습니다.<br>Chrome 또는 Edge의 그래픽 가속과 WebGL 2를 확인해 주세요.</p><button class="primary">다시 시작</button>`
   $('#boot button').onclick=()=>location.reload()
 }
 const show=(type:string)=>document.body.setAttribute('data-mode',type)
@@ -114,10 +114,10 @@ class Adventure {
       this.mode='viewer';this.from='title';this.starting=false
     }
     this.present()
-    progress(.75,'光と風を織り上げています')
+    progress(.75,'빛과 바람을 엮고 있습니다')
     await waitFrame()
     this.update(1/60)
-    progress(1,'支度が整いました')
+    progress(1,'준비가 끝났습니다')
     await document.fonts.ready
     await waitFrame()
     boot.classList.add('done')
@@ -158,7 +158,7 @@ class Adventure {
       if(dx||dy)d.drag(dx*dt*669,dy*dt*565,'field',this.prefs.sensitivity)
       // While locked, forward advances along the line to the enemy, even
       // though the camera composes both actors from just off that axis.
-      const locked=g.lock&&g.objective.marker!=='星印'?g.lock:null
+      const locked=g.lock&&g.objective.marker!=='별인'?g.lock:null
       this.controls.yaw=locked?Math.atan2(locked.pos.x-g.player.pos.x,locked.pos.z-g.player.pos.z):d.yaw
       this.controls.pitch=d.pitch
       g.tick(dt,this.controls)
@@ -189,9 +189,9 @@ class Adventure {
     }
     this.sound.update(this.mode==='title'||!this.inJourney?null:g,ev,this.camera.yaw,this.scene)
     if(this.photoRequested){
-      this.graphics.photo('天穹の残響_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19))
+      this.graphics.photo('천궁의 잔향_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19))
       this.photoRequested=false
-      info('画像を保存します')
+      info('이미지를 저장합니다')
     }
     this.dirty=false
   }
@@ -312,12 +312,12 @@ class Adventure {
       this.preparing=true
       boot.hidden=false
       boot.classList.remove('done')
-      progress(.69,'雲海を渡る風を待っています')
+      progress(.69,'운해를 건너는 바람을 기다리고 있습니다')
       void this.prepareWorld().then(()=>{
         if(!this.worldReady)return
         this.preparing=false
         this.begin(source)
-        progress(1,'支度が整いました')
+        progress(1,'준비가 끝났습니다')
         boot.classList.add('done')
         window.setTimeout(()=>{if(boot.classList.contains('done'))boot.hidden=true},900)
       })
@@ -327,7 +327,7 @@ class Adventure {
     if(source==='new')g.restart()
     if(source==='retry')g.retry()
     if(source==='roam'&&!g.roam())return
-    if(source==='resume'&&!g.load()){info('記録を読み込めませんでした');return}
+    if(source==='resume'&&!g.load()){info('기록을 불러오지 못했습니다');return}
     this.from='game'
     this.pin=-1
     this.camera.reset(g.player.pos,g.player.yaw,source==='new')
@@ -345,8 +345,8 @@ class Adventure {
     this.sound.ui('save')
     if(this.starting)this.begin('new')
     else this.quitStage()
-    if(!success)info('この端末には保存できません。現在のプレイに反映しました')
-    else if(!this.starting)info('星騎士の姿を保存しました')
+    if(!success)info('이 기기에는 저장할 수 없습니다. 현재 플레이에 반영했습니다')
+    else if(!this.starting)info('성기사 모습을 저장했습니다')
   }
 
   private async inspectRecord(el:HTMLInputElement){
@@ -358,7 +358,7 @@ class Adventure {
       try{record=parseRecord(await file.text())}catch{}
     }
     if(!el.isConnected||this.dialog!=='archive')return
-    if(!record){info('このファイルは旅の記録として読み込めません');return}
+    if(!record){info('이 파일은 여행 기록으로 읽을 수 없습니다');return}
     this.importCandidate=record
     this.showDialog('checkRecord')
   }
@@ -380,7 +380,7 @@ class Adventure {
         if(this.dialog!=='archive')return
         const live=this.mode==='game'
         const journey=live?g.journey:Journey.load()
-        if(!journey){info('冒険の記録が見つかりません');return}
+        if(!journey){info('모험 기록을 찾을 수 없습니다');return}
         downloadRecord({journey,look:this.look},live?g.player.potions:undefined)
         this.sound.ui('save')
         return
@@ -390,14 +390,14 @@ class Adventure {
         return
       case 'installRecord':
         if(this.dialog!=='checkRecord'||this.mode!=='title'||!this.importCandidate)return
-        if(!writeRecord(this.importCandidate)){info('記録を保存できませんでした。保存容量と設定をご確認ください');return}
+        if(!writeRecord(this.importCandidate)){info('기록을 저장하지 못했습니다. 저장 용량과 설정을 확인해 주세요');return}
         this.look=this.importCandidate.look
         this.saved={...this.look}
         this.graphics.setLook(this.look)
         this.importCandidate=undefined
         this.transition('title')
         this.sound.ui('save')
-        info('旅の記録と外見を読み込みました')
+        info('여행 기록과 외관을 불러왔습니다')
         return
       case 'chart':
         if(this.mode!=='game')return
@@ -416,8 +416,8 @@ class Adventure {
       case 'controls':this.showDialog('controls');return
       case 'full':
         if(!document.fullscreenElement){
-          if(!document.fullscreenEnabled){info('この画面では全画面表示を利用できません');return}
-          document.documentElement.requestFullscreen().catch(()=>info('全画面表示を利用できません'))
+          if(!document.fullscreenEnabled){info('이 화면에서는 전체 화면을 사용할 수 없습니다');return}
+          document.documentElement.requestFullscreen().catch(()=>info('전체 화면을 사용할 수 없습니다'))
         }else void document.exitFullscreen().catch(()=>{})
         return
       case 'sound':p.muted=!p.muted;storePrefs(p);this.applyPrefs()
@@ -427,18 +427,18 @@ class Adventure {
           const el=ui.querySelector<HTMLElement>('[data-cmd=sound]')
           if(el){
             el.innerHTML=icon(p.muted?'mute':'sound')
-            el.title=p.muted?'消音を解除':'消音'
+            el.title=p.muted?'음소거 해제':'음소거'
             el.setAttribute('aria-label',el.title)
           }
         }
-        info(p.muted?'消音しました':'消音を解除しました');return
+        info(p.muted?'음소거했습니다':'음소거를 해제했습니다');return
       case 'back':this.back();return
       case 'home':
         this.safeSave();this.overlay=[]
         this.from='title';this.transition('title');return
       case 'save':
-        if(g.save()){this.sound.ui('save');info('進行を保存しました　'+g.checkpoint)}
-        else info('この端末では保存できません');return
+        if(g.save()){this.sound.ui('save');info('진행을 저장했습니다 '+g.checkpoint)}
+        else info('이 기기에서는 저장할 수 없습니다');return
       case 'rematch':
         if(this.dialog==='pause'&&g.cleared)this.showDialog('rematch')
         return
@@ -457,7 +457,7 @@ class Adventure {
         this.transition('photo');return
       case 'aperture':
         this.camera.photo.aperture=+a
-        if(!this.graphics.lensAvailable&&+a>0)info('この端末では背景ぼかしを利用できません')
+        if(!this.graphics.lensAvailable&&+a>0)info('이 기기에서는 배경 흐림을 사용할 수 없습니다')
         break
       case 'atelier':
         if(this.mode==='viewer'){this.back();return}
@@ -473,11 +473,11 @@ class Adventure {
       case 'choose':if(ITEMS[a])this.current=a;break
       case 'slot':this.table=a as Slot;this.current=g.player.equipped[this.table];break
       case 'equip':
-        if(g.equip(this.current))info(ITEMS[this.current].name+'を装備しました')
+        if(g.equip(this.current))info(ITEMS[this.current].name+'장착했습니다')
         break
       case 'drink':
-        if(g.player.hp<g.player.maxHp&&g.player.potions&&g.player.potionCooldown<=0&&g.usePotion())info('星露で体力を回復しました')
-        else info(!g.player.potions?'星露がありません':g.player.potionCooldown>0?'星露はまだ使えません':'HPは満タンです')
+        if(g.player.hp<g.player.maxHp&&g.player.potions&&g.player.potionCooldown<=0&&g.usePotion())info('별이슬로 체력을 회복했습니다')
+        else info(!g.player.potions?'별이슬이 없습니다':g.player.potionCooldown>0?'별이슬은 아직 사용할 수 없습니다':'HP가 가득 찼습니다')
         break
       case 'page':this.tab=+a
         if(this.tab===1){v.zoom=.938;v.yaw=0;v.pitch=0}
@@ -691,7 +691,7 @@ class Adventure {
       this.ready=false
       boot.hidden=false
       boot.classList.remove('done')
-      progress(.5,'描画を復旧しています')
+      progress(.5,'렌더링을 복구하고 있습니다')
     },options)
     canvas.addEventListener('webglcontextrestored',()=>location.reload(),options)
     window.addEventListener('pagehide',e=>{if(!e.persisted)this.dispose()},options)

@@ -90,7 +90,7 @@ export class Foe implements Enemy {
     if (!this.hp || (this.state==='spawn' && this.phase < .32)) return false
     if (this.barrier>0) {
       if (this.boss) {
-        game.notice('光る星印に立ち、結界を解こう')
+        game.notice('빛나는 별인에 서서 결계를 풀자')
         return false
       }
       // Heavy finishers and perfectly timed counters resonate against the ward.
@@ -98,7 +98,7 @@ export class Foe implements Enemy {
       this.barrier = Math.max(0, this.barrier - pressure)
       if (this.barrier>0) n = Math.max(1,Math.round(n*.25))
       else {
-        game.emit('toast',{text:'翼冠の結界を破壊'})
+        game.emit('toast',{text:'익관의 결계 파괴'})
         game.player.perfect = 1.85
       }
     }

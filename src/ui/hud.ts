@@ -31,7 +31,7 @@ export class Hud{
     <section class="vitals">
      <div class="crest">${icon('sigil')}<i id="xp"></i></div>
      <div class="condition">
-       <div class="name"><b>リュシア</b><span id="level"></span></div>
+       <div class="name"><b>리시아</b><span id="level"></span></div>
        <div class="bar hp"><i id="hp"></i><span id="health"></span></div>
        <div class="bar mp"><i id="mp"></i><span id="mana"></span></div>
        <div class="bar energy"><i id="st"></i></div>
@@ -39,7 +39,7 @@ export class Hud{
     </section>
     <div id="compass">
       <div id="zone"></div><div class="track"><b id="needle">${icon('jewel')}</b>
-      ${['北','東','南','西'].map((s,i)=>`<span id="north${i}">${s}</span>`).join('')}</div>
+      ${['북','동','남','서'].map((s,i)=>`<span id="north${i}">${s}</span>`).join('')}</div>
       <div id="bearing" hidden><i id="azimuth"></i><small id="towards"></small></div>
     </div>
     <div class="boss" id="boss" hidden><strong id="bossName"></strong><div class="bossTrack"><i id="bossLife"></i><span></span></div><small id="phase"></small></div>
@@ -62,7 +62,7 @@ export class Hud{
       ${skills.map(k=>`<div class="skill ${k}" id="s${k}"><div class="medal">${icon(k)}<i></i><b></b></div>${glyph(k.toUpperCase())}<span>${SKILLS[k].name}</span></div>`).join('')}
       <div class="sidePot" id="flight"><div>${icon('wing')}</div>${glyph('F')}</div>
     </div>
-    <div id="trail"><span>${glyph('N')}星図</span><span>${glyph('I')}装備</span><span>${glyph('C')}星装</span><span>${glyph('Esc')}メニュー</span></div>
+    <div id="trail"><span>${glyph('N')}별지도</span><span>${glyph('I')}장비</span><span>${glyph('C')}별옷</span><span>${glyph('Esc')}메뉴</span></div>
     <div id="viewHint"></div>`
     for(const el of host.querySelectorAll<HTMLElement>('[id]'))this.els[el.id]=el
     parent.append(host)
@@ -70,7 +70,7 @@ export class Hud{
   private note(type:string,text:string,time:number){
     const node=document.createElement('div')
     node.innerHTML=icon(type==='checkpoint'?'save':type==='pickup'?'bag':type==='level'?'wing':'star')+`<span>${scrub(text)}</span>`
-    if(type==='checkpoint')node.querySelector('span')!.prepend('記録地点　')
+    if(type==='checkpoint')node.querySelector('span')!.prepend('기록 지점 ')
     this.els.loot.prepend(node)
     this.messages.push({node,type,until:time+3.6})
     if(this.messages.length>3)this.messages.shift()?.node.remove()
@@ -98,7 +98,7 @@ export class Hud{
       if(ev.type==='hurt')this.warning=time+.32
     }
     const skill=ev.type==='q'||ev.type==='e'||ev.type==='r'?SKILLS[ev.type].name:
-      ev.type==='perfect'?'見切り':ev.type==='counter'?'受け流し':ev.type==='guard'?'防御':''
+      ev.type==='perfect'?'간파':ev.type==='counter'?'흘려보내기':ev.type==='guard'?'방어':''
     if(skill){
       const node=this.els.skillName
       node.textContent=skill
@@ -162,13 +162,13 @@ export class Hud{
     else e.focus.hidden=true
     const o=g.objective
     const dest=o.target
-    const mainTarget=dest&&(!g.combat||o.marker==='星印')
+    const mainTarget=dest&&(!g.combat||o.marker==='별인')
     const b=g.boss
     e.boss.hidden=!b
     e.compass.hidden=!!b
     if(b){
       label(e.bossName,b.name)
-      label(e.phase,b.barrier?'星の結界':b.stage===2?'第二楽章':'第一楽章')
+      label(e.phase,b.barrier?'별의 결계':b.stage===2?'제2악장':'제1악장')
       fill(e.bossLife,b.hp,b.maxHp)
     }else{
       const theta=dest?Math.atan2(dest.x-actor.pos.x,dest.z-actor.pos.z):yaw
@@ -182,9 +182,9 @@ export class Hud{
       }
     }
     if(!mainTarget){e.mark.hidden=true;return}
-    const ring=o.marker.includes('輪')
+    const ring=o.marker.includes('고리')
     const dist=actor.pos.distanceTo(dest)
-    if(dist<(o.marker==='星印'?1.8:3.35)){e.mark.hidden=true;return}
+    if(dist<(o.marker==='별인'?1.8:3.35)){e.mark.hidden=true;return}
     const v=this.project(dest,camera,ring?0:1.67)
     const x=clamp(v.x,-.907,.91),y=clamp(v.y,-.52,.57)
     e.mark.hidden=false
@@ -214,7 +214,7 @@ export class Hud{
     label(e.health,Math.ceil(p.hp)+' / '+p.maxHp)
     label(e.mana,Math.ceil(p.mp)+' / '+p.maxMp)
     label(e.chapter,g.objective.title);label(e.questText,g.objective.text.replace(/ (\/) /g,'\u00a0$1\u00a0'))
-    label(e.zone,ISLANDS[g.arena]?.name||'雲海の空路')
+    label(e.zone,ISLANDS[g.arena]?.name||'운해의 하늘길')
     e.crystals.hidden=!g.wings
     if(g.wings)for(let i=0;i<3;i++)e.crystals.children[i].classList.toggle('held',!!(g.journey.stones&(1<<(i+2))))
     const nextHint=g.objective.hint
@@ -239,7 +239,7 @@ export class Hud{
     e.flight.classList.toggle('active',p.flying||p.gliding)
     e.flight.classList.toggle('locked',!g.wings)
     e.viewHint.hidden=!pointerHint
-    if(pointerHint)label(e.viewHint,'クリックで視点を固定')
+    if(pointerHint)label(e.viewHint,'클릭으로 시점 고정')
     this.aim(g,cam,yaw)
     e.bearing.hidden=pin<0||g.combat
     if(pin>=0&&!g.combat){
