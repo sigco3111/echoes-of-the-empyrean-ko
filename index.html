@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071629">
+<meta name="description" content="空に散らばった三つの音を探す、星騎士리시아の物語。">
+<title>천궁의 잔향　｜　Echoes of the Empyrean</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23091f38' d='M0 0H32V32H0Z'/%3E%3Cpath fill='%23ffe3a1' d='M16 0L19 13L31 16L19 19L16 32L13 19L1 16L13 13Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#06121f;color:#fff4d3;overflow:hidden;overscroll-behavior:none}
+#boot{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 46%,#143454,#0b2038 36%,#050f1d 80%);z-index:40;display:grid;place-items:center;text-align:center;transition:opacity .82s}
+#boot.done{opacity:0;pointer-events:none}
+#boot svg{width:7em;margin-bottom:2em;color:#f0ca80;filter:drop-shadow(0 0 18px #76d2eb66)}
+#boot .cycle{transform-origin:center;animation:spin 12s linear infinite}
+#boot h1{font-family:Kaname,"Yu Mincho",serif;font-size:clamp(24px,3.1vw,46px);font-weight:400;letter-spacing:.28em;padding-left:.28em;margin:0 0 1.1em}
+#boot p{font-family:Kaname,serif;color:#b3cee4;letter-spacing:.19em;font-size:14px;margin:1.9em 0}
+#boot progress{width:min(64vw,340px);appearance:none;background:#6586973b;color:#efd693;height:2px;border:none}
+#boot progress::-webkit-progress-bar{background:transparent}
+#boot progress::-webkit-progress-value{background:#f4dcab;box-shadow:0 0 12px #efc987;transition:width .4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+  <script type="module" crossorigin src="./assets/index-pnyB5nTC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-Cz84Ma_T.css">
+</head>
+<body>
+<canvas id="game" aria-label="천궁의 잔향　3D ゲーム画面" tabindex="-1"></canvas>
+<main id="ui"></main>
+<div id="veil"></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="boot">
+<section>
+<svg viewBox="0 0 120 120" fill="none" stroke="currentColor">
+<g class="cycle"><circle cx="60" cy="60" r="47" stroke-dasharray="44 11 3 4 2 9.83"/>
+<circle cx="60" cy="60" r="52" stroke-dasharray="1 4.45" opacity=".64"/>
+<path d="M60 13 72 48 107 60 72 72 60 107 48 72 13 60 48 48Z" opacity=".42"/></g>
+<path fill="currentColor" d="M60 10 65 52 92 60 65 67 60 110 55 67 28 60 55 52Z"/>
+<path fill="#0b3862" d="M60 40 65 60 60 80 55 60Z"/></svg>
+<h1>천궁의 잔향</h1>
+<progress value=".04" max="1"></progress>
+<p>星をたどっています</p>
+<noscript>プレイには JavaScript と WebGL 2 が必要です。</noscript>
+</section>
+</div>
+</body></html>
