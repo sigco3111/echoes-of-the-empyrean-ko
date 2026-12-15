@@ -1,30 +1,42 @@
 # 천궁의 잔향 | Echoes of the Empyrean 한국어판
 
-날개를 잃은 성기사 리시아가 운해에 떠 있는 여섯 개의 섬을 누비는 3D 액션 RPG입니다. PC 브라우저에서 동작하는 싱글 플레이 프로토타입으로, 원작은 OpenAI의 GPT-6.3 Astra로 제작되었습니다.
+[![리시아와 한국어 시작 메뉴가 보이는 천궁의 잔향 타이틀 화면](docs/images/echoes-ko.jpg)](https://sigco3111.github.io/echoes-of-the-empyrean-ko/)
 
-[플레이](https://sigco3111.github.io/echoes-of-the-empyrean-ko/)
+**[브라우저에서 플레이](https://sigco3111.github.io/echoes-of-the-empyrean-ko/)**
 
-## 이 저장소 안내
+날개를 잃은 성기사 리시아가 운해 위에서 깨어납니다. 성기사가 되어 돌다리를 건너 날개를 되찾고, 여섯 섬에 흩어진 단서를 따라 하늘의 종을 다시 울리는 1인용 3D 액션 RPG입니다. 지상에서 검과 방어로 싸우고, 하늘에서는 섬 사이를 날며 다음 목적지를 찾습니다.
 
-[Azuretier/echoes-of-the-empyrean](https://github.com/Azuretier/echoes-of-the-empyrean)의 한국어 비공식 번역판입니다. 원작은 코드와 자산에 일괄적인 제3자 재사용 라이선스를 두지 않았다고 명시하므로, 원작자 허락 없이 번역·공개한 판입니다. 원작자가 내리라고 하면 내립니다.
+## 첫 여행
 
-UI, 퀘스트, 스토리, 아이템, 편지, 적 이름까지 게임 내 일본어 텍스트를 전부 한국어로 옮겼고, 원작 커밋 기록 위에 한국어화 커밋을 더했습니다. 자동 테스트(`npm test`) 24/24 통과, 전체 퀘스트 시뮬레이션(`npm run test:routes`) 엔딩 도달을 확인했습니다. 원작 문서는 [README.ja.md](README.ja.md)와 [PLAY.md](PLAY.md), [ASSET_LICENSES.md](ASSET_LICENSES.md)를 참고하세요.
+1. 타이틀에서 **여행 시작**을 누르고 리시아의 외형을 고릅니다. 전투 없이 외형만 꾸미려면 **별옷의 방**으로 들어가세요.
+2. 처음 만나는 끊어진 다리에서는 `W`로 달리다가 금빛 별 표식 부근에서 `Space`를 길게 눌러 활공합니다.
+3. 적을 만나면 `Tab`으로 조준을 고정하세요. 왼쪽 클릭을 길게 누르면 연속 공격을 합니다. 날개를 찾은 뒤에는 `N`으로 별지도를 열어 다음 섬을 표시할 수 있습니다.
 
-## 손으로 돌려 보기
+| 조작 | 키 / 입력 |
+| --- | --- |
+| 이동 / 질주 / 회피 | `WASD` / `Shift` 길게 / `Shift` 짧게 |
+| 카메라 / 거리 조절 | 마우스 또는 방향키 / 마우스 휠 |
+| 기본 공격 / 방어 / 조준 고정 | 왼쪽 클릭 / 오른쪽 클릭 길게 / `Tab` |
+| 스킬 / 회복 | `Q` `E` `R` / `G` |
+| 점프 / 활공 | `Space` / 착지할 때까지 `Space` 길게 |
+| 비행 전환 / 상승·하강 | 날개를 얻은 뒤 `F` / `Space`·`X` |
+| 장비 / 별지도 / 별옷 / 메뉴 | `I` / `N` / `C` / `Esc` |
 
-Node.js 22.12 이상과 npm이 필요합니다. 일반 실행에 API 키나 Python, 추가 애셋 다운로드는 필요 없습니다.
+**실행 환경:** WebGL 2가 켜진 PC 브라우저와 키보드·마우스를 권장합니다. 진행은 브라우저에 저장됩니다. 브라우저나 기기를 바꾸기 전에 환경 설정의 저장 기록 내보내기를 사용하세요.
+
+## 로컬 실행과 검증
+
+Node.js 22.12 이상과 npm이 필요합니다. 일반 실행에 API 키나 Python은 필요하지 않습니다.
 
 ```sh
-git clone https://github.com/sigco3111/echoes-of-the-empyrean-ko.git
-cd echoes-of-the-empyrean-ko
 npm ci
 npm run dev
 ```
 
-[개발 서버](http://127.0.0.1:5173/)를 엽니다. WebGL 2가 켜진 PC용 Chrome 또는 Edge와 키보드, 마우스를 권장합니다.
+`npm run build`로 배포용 파일을 만들 수 있습니다. `npm test`는 퀘스트 동작을, `npm run test:routes`는 엔딩까지 이어지는 경로를 자동 검증합니다.
 
-## 조작
+## 한국어판과 원작
 
-이동 **WASD** · 시점 **마우스** · 질주 **Shift 길게** · 점프/활공 **Space** · 비행 전환 **F** · 상승/하강 **Space / X** · 일반 공격 **왼쪽 클릭** · 방어 **오른쪽 클릭** · 록온 **Tab** · 스킬 **Q / E / R** · 별이슬 **G** · 장비 **I** · 별지도 **N** · 별옷 **C** · 메뉴 **Esc**
+메뉴, 퀘스트, 대사, 편지, 장비와 적 이름을 한국어로 옮긴 비공식 번역판입니다. 표지에 보이는 일본어 로고는 원작 이미지입니다.
 
-원작: [Azuretier/echoes-of-the-empyrean](https://github.com/Azuretier/echoes-of-the-empyrean) · 소재와 이용 조건: [ASSET_LICENSES.md](ASSET_LICENSES.md)
+원작: [Azuretier/echoes-of-the-empyrean](https://github.com/Azuretier/echoes-of-the-empyrean) · [일본어 플레이 가이드](PLAY.md) · [원작 README](README.ja.md). 원작에 코드와 자산 전체의 재배포를 허용하는 단일 라이선스는 확인되지 않았습니다. 개별 소재의 사용 조건은 [ASSET_LICENSES.md](ASSET_LICENSES.md)와 [NOTICE.txt](NOTICE.txt)를 참고하세요.
